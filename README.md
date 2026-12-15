@@ -1,4 +1,4 @@
-# Satellite-Based Fire Alert Verification and Response Management in Türkiye
+# Global Satellite-Based Fire Alert Verification and Response Management
 
 GMT352 - Geographical Information Systems Final Project
 
@@ -13,7 +13,7 @@ The main problem is identifying potential fire incidents, verifying satellite ob
 
 ## 2. Project Objectives
 
-- Collect satellite-based fire detections across Türkiye.
+- Collect satellite-based fire detections worldwide.
 - Group spatially and temporally related detections.
 - Identify potential fire incidents.
 - Support incident verification.
@@ -23,21 +23,21 @@ The main problem is identifying potential fire incidents, verifying satellite ob
 
 ## 3. Study Area
 
-The study area covers all 81 provinces of Türkiye.
+The study covers the world. We will compare satellite detections by country, continent and month, using the same observation period for each comparison.
 
-The system will support national, provincial and district-level spatial analysis.
+A fire may extend across a border. We will group observations by location and time before assigning a reporting country to each incident. A global total will count each incident once.
 
 ## 4. Data Sources
 
 | Dataset | Source | Data Type |
 |---|---|---|
 | Active fire detections | NASA FIRMS | Point |
-| Administrative boundaries | OpenStreetMap | Polygon |
+| Country boundaries | OpenStreetMap | Polygon |
 | Response teams | Synthetic data | Point |
 | Assignments | Synthetic data | Relational |
 | Field reports | Synthetic data | Relational |
 
-Archived VIIRS NOAA-20 observations from 2025 are planned as the primary satellite dataset.
+We plan to import worldwide NOAA-20 VIIRS detections from NASA FIRMS for January–December 2025 in monthly batches. A coverage log will identify incomplete periods. Missing data will remain distinct from zero detections.
 
 ## 5. Sustainable Development Goals
 
@@ -71,14 +71,14 @@ Multiple satellite detections may belong to a single incident. Each verified inc
 | ID | Requirement |
 |---|---|
 | FR01 | Import NASA FIRMS satellite detections. |
-| FR02 | Store geographical coordinates and acquisition times. |
-| FR03 | Group related detections using spatial and temporal criteria. |
+| FR02 | Store WGS 84 coordinates and UTC acquisition times. |
+| FR03 | Group nearby detections across country and month boundaries using distance and time. |
 | FR04 | Verify or dismiss potential fire incidents. |
 | FR05 | Manage response team locations and availability. |
-| FR06 | Calculate distances between incidents and suitable teams. |
+| FR06 | Rank available teams with the required capability and service area by geodesic distance. |
 | FR07 | Create and manage team assignments. |
 | FR08 | Record field observations and incident outcomes. |
-| FR09 | Calculate response durations and regional statistics. |
+| FR09 | Summarize detections, distinct incidents and simulated response times by country, continent and month. |
 | FR10 | Visualize spatial data and query results in QGIS. |
 
 ## 9. Non-Functional Requirements
@@ -97,7 +97,7 @@ Multiple satellite detections may belong to a single incident. Each verified inc
 |---|---|
 | satellite_detection | Satellite observations and thermal anomaly information. |
 | fire_incident | Potential and verified fire events. |
-| response_team | Team locations, capabilities and availability. |
+| response_team | Simulated locations, service countries, capabilities and availability. |
 | assignment | Relationships between incidents and response teams. |
 | field_report | Field observations, verification results and reported impacts. |
 
@@ -108,7 +108,7 @@ At least 200 synthetic records will be generated for each database table. Real s
 1. Which satellite detections are spatially and temporally related?
 2. Which verified fire incidents have no assigned response team?
 3. What is the nearest available and suitable team for each incident?
-4. Which regions have the highest number of recorded incidents?
+4. How many distinct incidents were recorded by country, continent and month during comparable periods?
 5. What is the average simulated response time by region?
 6. Which incidents remain unresolved?
 7. Which field reports indicate infrastructure damage?
@@ -117,7 +117,7 @@ At least 200 synthetic records will be generated for each database table. Real s
 
 NASA FIRMS data will be used according to its data usage and citation guidelines. OpenStreetMap contributors will be credited according to the Open Database License.
 
-The project will follow the data minimization principles of Turkish Personal Data Protection Law No. 6698.
+The project applies data minimization throughout the study. Türkiye’s Law No. 6698 is a national example. Any future use of personal records would require a separate review of the rules in each relevant jurisdiction.
 
 Response teams and personnel records will be synthetic. Personal information and individual movement histories will not be collected.
 
@@ -164,3 +164,7 @@ Coşkuner, K. A. (2022). Assessing the performance of MODIS and VIIRS active fir
 iForest - Biogeosciences and Forestry, 15, 85–94.
 
 [Research Article](https://doi.org/10.3832/ifor3754-015)
+
+Schroeder, W., Oliva, P., Giglio, L., & Csiszar, I. A. (2014). [The New VIIRS 375 m active fire detection data product — Algorithm description and initial assessment](https://doi.org/10.1016/j.rse.2013.12.008). *Remote Sensing of Environment*, 143, 85–96.
+
+The global evaluation found that detection errors varied even within a confidence class. The system therefore retains the original confidence flag and records the review decision separately. The [design document](docs/design/README.md) explains how the Türkiye case study complements this global assessment.
