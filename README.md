@@ -145,3 +145,22 @@ Satellite detections will require verification before being classified as confir
 - [United Nations SDG 11](https://sdgs.un.org/goals/goal11)
 - [OpenStreetMap](https://www.openstreetmap.org/copyright)
 - [Personal Data Protection Law](https://www.aile.gov.tr/kvkk/mevzuat/)
+
+## 16. Detailed System Design
+
+[View System Design and Requirements](docs/design/README.md)
+
+- Entity-Relationship Diagram
+- Use Case Diagram
+- State Machine Diagram
+- Sequence Diagram
+- Functional Requirements
+- Research Findings and Design Decisions
+
+## 17. Related Literature
+
+Coşkuner, K. A. (2022). Assessing the performance of MODIS and VIIRS active fire products in the monitoring of wildfires: a case study in Turkey.
+
+iForest - Biogeosciences and Forestry, 15, 85–94.
+
+[Research Article](https://doi.org/10.3832/ifor3754-015)
