@@ -191,3 +191,41 @@ The current prototype uses a global observation sample from 21–22 December 202
 - [SQL Queries](week3/queries.sql)
 - [Query Results](week3/query_results.txt)
 - [Database Validation](week3/checks.sql)
+
+## 19. Spatial Visualization
+
+The spatial distribution of satellite-based fire candidates was visualized using QGIS and OpenStreetMap.
+
+### 19.1. Global Fire Candidate Distribution
+
+The map displays 33,054 candidate fire events derived from 60,586 NOAA-20 VIIRS satellite observations.
+
+![Global Fire Distribution](week3/maps/global_fire_candidates.png)
+
+### 19.2. Global Fire Density Analysis
+
+The heatmap illustrates the relative spatial concentration of candidate fire events. Red areas represent higher concentrations, while yellow areas represent lower concentrations.
+
+![Global Fire Heatmap](week3/maps/global_fire_heatmap.png)
+
+### 19.3. Initial Findings
+
+- Central African Republic recorded 6,687 candidate events.
+- South Sudan recorded 3,911 candidate events.
+- Nigeria recorded 2,234 candidate events.
+- 18 candidate groups contained observations from multiple countries.
+
+The results represent observations collected between 21 and 22 December 2026. The density map represents candidate event concentration rather than fire intensity.
+
+### Map Data
+
+- Satellite Data: NASA FIRMS NOAA-20 VIIRS
+- Basemap: © OpenStreetMap contributors
+- Coordinate Reference System: WGS 84 (EPSG:4326)
+- Software: QGIS and PostgreSQL/PostGIS
+
+[QGIS Project](week3/maps/global_fire_analysis.qgz)
+
+[GeoJSON Dataset](week3/maps/global_fire_candidates.geojson)
+
+[OpenStreetMap Copyright](https://www.openstreetmap.org/copyright)
