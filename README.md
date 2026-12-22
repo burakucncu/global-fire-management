@@ -229,3 +229,7 @@ The results represent observations collected between 21 and 22 December 2026. Th
 [GeoJSON Dataset](week3/maps/global_fire_candidates.geojson)
 
 [OpenStreetMap Copyright](https://www.openstreetmap.org/copyright)
+
+## 20. Final Report
+
+[Download Final Project Report (PDF)](report/Burak_Ucuncu_2220674009_GMT352.pdf)
