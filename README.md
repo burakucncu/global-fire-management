@@ -168,3 +168,26 @@ iForest - Biogeosciences and Forestry, 15, 85–94.
 Schroeder, W., Oliva, P., Giglio, L., & Csiszar, I. A. (2014). [The New VIIRS 375 m active fire detection data product — Algorithm description and initial assessment](https://doi.org/10.1016/j.rse.2013.12.008). *Remote Sensing of Environment*, 143, 85–96.
 
 The global evaluation found that detection errors varied even within a confidence class. The system therefore retains the original confidence flag and records the review decision separately. The [design document](docs/design/README.md) explains how the Türkiye case study complements this global assessment.
+
+## 18. Database Implementation and Spatial Analysis
+
+The PostgreSQL/PostGIS database consists of five relational tables.
+
+- 60,586 real NASA FIRMS satellite observations
+- 33,054 candidate fire incidents
+- 18 cross-border candidate groups
+- At least 200 synthetic records per table
+- 11 SQL analysis queries
+
+Satellite observations were grouped using a spatial threshold of 1 km and a temporal threshold of 6 hours.
+
+The current prototype uses a global observation sample from 21–22 December 2026. Emergency response operations are simulated.
+
+### Documentation
+
+- [Database Implementation](week3/README.md)
+- [Database Schema](week3/schema.sql)
+- [Data Preparation](week3/prepare.py)
+- [SQL Queries](week3/queries.sql)
+- [Query Results](week3/query_results.txt)
+- [Database Validation](week3/checks.sql)
